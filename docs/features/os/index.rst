@@ -14,8 +14,8 @@
 
 .. _os_feature:
 
-Operating System
-################
+OS
+##
 
 .. document:: Operating System
    :id: doc__operating_system

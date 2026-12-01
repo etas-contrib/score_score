@@ -200,7 +200,7 @@ libc
 libcpp
 ^^^^^^
 
-.. logic_arc_int:: Library headers (C++17)
+.. logic_arc_int:: Library headers
    :id: logic_arc_int__os__libcpp
    :included_by: feat__os
    :security: YES

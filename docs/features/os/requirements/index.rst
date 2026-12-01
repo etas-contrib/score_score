@@ -12,8 +12,6 @@
    # SPDX-License-Identifier: Apache-2.0
    # *******************************************************************************
 
-
-
 OS Requirements
 ###############
 
@@ -28,10 +26,46 @@ OS Requirements
 Generally the OS (as an external SW element) is expected by the S-CORE project to fulfill the following requirements,
 defined in the SW-platform assumptions (and partly even in the Stakeholder requirements).
 
-The system integrator integrating S-CORE with the OS to provide a safe product has to make sure
+.. feat_req:: Non-Privileged Process Execution
+   :id: feat_req__os__nonroot
+   :reqtype: Functional
+   :security: YES
+   :safety: ASIL_B
+   :satisfied_by: feat__os[version==1]
+   :status: valid
+   :version: 1
+   :valid_from: v1.0.0
 
+   The Operating System shall support the execution of software components
+   without root privileges.
 
-.. feat_req:: CPP Library
+.. feat_req:: Safety-Related OS Functions
+   :id: feat_req__os__safe_functions
+   :reqtype: Functional
+   :security: YES
+   :safety: ASIL_B
+   :satisfied_by: feat__os[version==1]
+   :status: valid
+   :version: 1
+   :valid_from: v1.0.0
+
+   The Operating System shall provide an identifiable set of OS functions
+   suitable for use by safety-relevant software components.
+
+.. feat_req:: Public OS API
+   :id: feat_req__os__public_api
+   :reqtype: Functional
+   :security: YES
+   :safety: ASIL_B
+   :satisfied_by: feat__os[version==1]
+   :status: valid
+   :version: 1
+   :valid_from: v1.0.0
+
+   The Operating System shall provide a defined public API for use by
+   software components.
+
+.. feat_req:: C++ Standard Library
    :id: feat_req__os__libc
    :reqtype: Functional
    :security: YES
@@ -42,8 +76,8 @@ The system integrator integrating S-CORE with the OS to provide a safe product h
    :version: 1
    :valid_from: v1.0.0
 
-   TBD
-
+   The Operating System shall provide a C++ standard library compatible
+   with the C++ language version supported by S-CORE.
 
 ..
    - the functional requirements below are matching the OS used - see also :need:`aou_req__platform__safety_matching`
@@ -96,78 +130,79 @@ The system integrator integrating S-CORE with the OS to provide a safe product h
    # SPDX-License-Identifier: Apache-2.0
    # *******************************************************************************
 
-Generic Assumptions of Use
-##########################
+..
+   Generic Assumptions of Use
+   ##########################
 
-.. document:: Operating System Assumptions of Use
-   :id: doc__os_aou
-   :status: draft
-   :version: 1
-   :safety: ASIL_B
-   :security: YES
-   :realizes: wp__requirements_comp[version==1]
+   .. document:: Operating System Assumptions of Use
+      :id: doc__os_aou
+      :status: draft
+      :version: 1
+      :safety: ASIL_B
+      :security: YES
+      :realizes: wp__requirements_comp[version==1]
 
-.. aou_req:: No Root Privileges
-   :id: aou_req__os__nonroot
-   :reqtype: Functional
-   :security: YES
-   :safety: ASIL_B
-   :status: valid
-   :version: 1
+   .. aou_req:: No Root Privileges
+      :id: aou_req__os__nonroot
+      :reqtype: Functional
+      :security: YES
+      :safety: ASIL_B
+      :status: valid
+      :version: 1
 
-   No process running on the SW-platform shall request root privileges.
+      No process running on the SW-platform shall request root privileges.
 
-   Note: The root privilege is dangerous for security and safety as it destroys process isolation.
+      Note: The root privilege is dangerous for security and safety as it destroys process isolation.
 
-.. aou_req:: Safe OS Function Use
-   :id: aou_req__os__safe_fctn_use
-   :reqtype: Functional
-   :security: YES
-   :safety: ASIL_B
-   :status: valid
-   :version: 1
+   .. aou_req:: Safe OS Function Use
+      :id: aou_req__os__safe_fctn_use
+      :reqtype: Functional
+      :security: YES
+      :safety: ASIL_B
+      :status: valid
+      :version: 1
 
-   If an application or SW-platform component is safety relevant and uses OS functions, it shall only use the safe functions.
+      If an application or SW-platform component is safety relevant and uses OS functions, it shall only use the safe functions.
 
-   Note: For checking the "to be expected" safe functions the developer can consider the safe function list
-   published by the OS supplier. For QNX this can be found for example in `appendices here <https://fs-products.tuvasi.com/certificates?keywords=Blackberry&productcategory_id=1#prodid_9842>`_ (for one version).
+      Note: For checking the "to be expected" safe functions the developer can consider the safe function list
+      published by the OS supplier. For QNX this can be found for example in `appendices here <https://fs-products.tuvasi.com/certificates?keywords=Blackberry&productcategory_id=1#prodid_9842>`_ (for one version).
 
-.. aou_req:: OS Public API Use
-   :id: aou_req__os__public_api
-   :reqtype: Functional
-   :security: YES
-   :safety: ASIL_B
-   :status: valid
-   :version: 1
+   .. aou_req:: OS Public API Use
+      :id: aou_req__os__public_api
+      :reqtype: Functional
+      :security: YES
+      :safety: ASIL_B
+      :status: valid
+      :version: 1
 
-   All components shall only use the public API of the OS components.
+      All components shall only use the public API of the OS components.
 
-.. aou_req:: C++ Library Preference
-   :id: aou_req__os__cxx_preference
-   :reqtype: Functional
-   :security: YES
-   :safety: ASIL_B
-   :status: valid
-   :version: 1
+   .. aou_req:: C++ Library Preference
+      :id: aou_req__os__cxx_preference
+      :reqtype: Functional
+      :security: YES
+      :safety: ASIL_B
+      :status: valid
+      :version: 1
 
-   All components should prefer the use of C++ standard lib over the C lib to call a functionality.
-   If C lib must be used, it shall not be mixed with C++ lib for the same functionality.
+      All components should prefer the use of C++ standard lib over the C lib to call a functionality.
+      If C lib must be used, it shall not be mixed with C++ lib for the same functionality.
 
-.. aou_req:: Minimal Process Privileges
-   :id: aou_req__os__minimal_privileges
-   :reqtype: Functional
-   :security: YES
-   :safety: ASIL_B
-   :status: valid
-   :version: 1
+   .. aou_req:: Minimal Process Privileges
+      :id: aou_req__os__minimal_privileges
+      :reqtype: Functional
+      :security: YES
+      :safety: ASIL_B
+      :status: valid
+      :version: 1
 
-   All components shall only use the privileges that are indispensable for their function.
+      All components shall only use the privileges that are indispensable for their function.
 
-   Note1: OS safety manuals provide lists of allowed and not allowed privileges.
+      Note1: OS safety manuals provide lists of allowed and not allowed privileges.
 
-   Note2: One example is the "channel connect" - only IPC connections are allowed which are specified in the architecture.
+      Note2: One example is the "channel connect" - only IPC connections are allowed which are specified in the architecture.
 
-   Note3: Another example is mmap_peer which would allow accessing other processes memory if wrongly used.
+      Note3: Another example is mmap_peer which would allow accessing other processes memory if wrongly used.
 
-.. needextend:: c.this_doc() and is_external == False and "__os_" in id
-   :+tags: operating_system
+   .. needextend:: c.this_doc() and is_external == False and "__os_" in id
+      :+tags: operating_system
